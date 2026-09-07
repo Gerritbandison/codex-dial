@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
-from native_effort import find_control, find_scaled_control, panel_visible
+from native_effort import find_control, find_scaled_control, panel_visible, slider_thumb
 
 
 class NativeEffortTests(unittest.TestCase):
@@ -67,3 +67,31 @@ class NativeEffortTests(unittest.TestCase):
         self.assertFalse(panel_visible(image,(700,450)))
         ImageDraw.Draw(image).ellipse((486,389,513,416),fill='white')
         self.assertTrue(panel_visible(image,(700,450)))
+
+    def test_disabled_send_button_in_empty_chat(self):
+        for light in (False, True):
+            with self.subTest(light=light):
+                image = Image.new('RGB', (900, 500), (45, 45, 45))
+                self.add_control(image, 700, 450)
+                draw = ImageDraw.Draw(image)
+                draw.ellipse((686, 436, 713, 463), fill=(155, 155, 155))
+                draw.rectangle((695, 445, 705, 455), fill=(45, 45, 45))
+                if light:
+                    image = ImageOps.invert(image)
+                self.assertEqual(find_control(image, self.mic, self.arrow), (700, 450))
+
+    def test_chat_slider_thumb_at_both_endpoints(self):
+        for x in (487, 691):
+            image = Image.new('RGB', (900, 500), (45, 45, 45))
+            ImageDraw.Draw(image).ellipse((x - 14, 389, x + 13, 416), fill='white')
+            thumb = slider_thumb(image, (700, 450))
+            self.assertIsNotNone(thumb)
+            self.assertAlmostEqual(thumb[0], x, delta=1)
+            self.assertTrue(panel_visible(image, (700, 450)))
+
+    def test_multiple_slider_thumbs_are_rejected(self):
+        image = Image.new('RGB', (900, 500), (45, 45, 45))
+        draw = ImageDraw.Draw(image)
+        for x in (487, 691):
+            draw.ellipse((x - 14, 389, x + 13, 416), fill='white')
+        self.assertIsNone(slider_thumb(image, (700, 450)))

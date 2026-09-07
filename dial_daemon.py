@@ -131,6 +131,9 @@ class Hotkeys:
         if action == 'effort-panel':
             self.show_effort_panel(toggle=True)
             return
+        if action in ('increase', 'decrease') and self.show_effort_panel(direction=action):
+            LOG.info('Adjusted native slider: %s', action)
+            return
         key = E.KEY_F12 if action == 'decrease' else E.KEY_F11
         try:
             self.output.write(E.EV_KEY, E.KEY_LEFTCTRL, 1)
@@ -145,12 +148,12 @@ class Hotkeys:
         LOG.info('Requested %s reasoning effort', action)
         self.show_effort_panel()
 
-    def show_effort_panel(self, toggle=False):
+    def show_effort_panel(self, toggle=False, direction=None):
         try:
             if self.feedback is None:
                 from native_effort import NativeEffort
                 self.feedback = NativeEffort(self.focus)
-            return self.feedback.show(toggle=toggle)
+            return self.feedback.show(toggle=toggle, direction=direction)
         except Exception as error:
             if time.monotonic() - self.last_feedback_error > 5:
                 LOG.warning('Native effort display unavailable: %s', error)

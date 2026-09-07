@@ -1,5 +1,14 @@
 # Changes
 
+## Native dial controls across chat types
+
+- Detect empty composers with a gray send button in both themes.
+- Drive the visible native slider with its arrow-key control so regular ChatGPT chats work too; retain effort shortcuts as a fallback.
+- Recognize the thumb at both ends of the wider ChatGPT slider.
+- Let dial clicks toggle the panel immediately after rotation.
+
+Verified native open/close and effort changes in a regular ChatGPT chat and a Codex task.
+
 ## Native effort panel: theme and zoom support
 
 - Match both dark- and light-theme control icons.

@@ -2,7 +2,7 @@
 
 Use a Corsair K70 CORE TKL rotary dial to change reasoning effort in the ChatGPT/Codex desktop app on Linux. Hold **Ctrl** to adjust volume instead.
 
-Built and physically verified on Nobara KDE with a Corsair SLIPSTREAM receiver, using the app's native keyboard-command configuration. No app binary patches, firmware modifications, browser extensions, or API keys are required.
+Built and physically verified on Nobara KDE with a Corsair SLIPSTREAM receiver, using the app's native slider controls and keyboard-command configuration. No app binary patches, firmware modifications, browser extensions, or API keys are required.
 
 ## Controls
 
@@ -14,17 +14,17 @@ Leave the keyboard dial in its normal **volume mode**. Use Fn+F12 to cycle back 
 | Counterclockwise | Lower reasoning effort; favor faster replies | Normal volume down |
 | Ctrl + clockwise | Volume up 2% | Volume up 2% |
 | Ctrl + counterclockwise | Volume down 2% | Volume down 2% |
-| Dial press | Open the native effort slider | Normal mute/unmute |
+| Dial press | Toggle the native effort slider open/closed | Normal mute/unmute |
 | Ctrl + press | Mute/unmute | Mute/unmute |
 
-The selected model stays the same. Reasoning changes apply to the composer's setting for subsequent messages, not a response already generating. Available levels are determined by the selected model. This does not toggle Fast mode or change service tiers. Ctrl-volume uses the default audio sink and caps volume at 100%.
+The dial follows the choices displayed by the native slider. A fixed-model slider changes effort; a default power slider can also change the selected model. Reasoning changes apply to the composer's setting for subsequent messages, not a response already generating. Available levels are determined by the selected model. This does not toggle Fast mode or change service tiers. Ctrl-volume uses the default audio sink and caps volume at 100%.
 
 ## Compatibility
 
 - **Tested hardware:** Corsair receiver USB ID `1b1c:2b00`, keyboard interface `/input3`.
 - **Tested desktop:** Nobara KDE, with the ChatGPT app running through XWayland.
 - **Tested app behavior:** native Codex/Work reasoning commands, including Astra High → Medium → High; physical dial and Ctrl-volume confirmed working.
-- **Regular ChatGPT chats:** Instant did not respond to effort shortcuts; other regular ChatGPT reasoning modes are not yet verified. Do not assume all ChatGPT surfaces support these commands.
+- **Regular ChatGPT chats:** the native slider is controlled directly because these chats do not register the Codex effort shortcuts. Empty message boxes with a gray send button are supported. Instant → Medium → Instant and click-open/click-close were verified live.
 - **Not supported by the current focus adapter:** native Wayland app windows, browsers displaying chatgpt.com, Windows, or macOS. Unknown windows retain normal volume behavior.
 - Other Corsair USB IDs, wired/Bluetooth connections, and dial modes need separate calibration.
 
